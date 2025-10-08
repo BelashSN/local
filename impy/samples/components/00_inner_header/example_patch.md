@@ -1,0 +1,1 @@
+/local/components/samples/inner.header/-example.php

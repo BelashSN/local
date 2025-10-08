@@ -1,0 +1,50 @@
+#samples_user_card_id-default {
+    width: 230px;
+    padding: 15px;    
+    border-radius: 5px;
+    background: #cff9f2;
+    border: 1px solid #b0e0e0;
+    box-shadow: rgba(0, 0, 0, 0.4) 5px 6px 10px 0px;    
+}
+
+#samples_user_card_id-default.samples_user_lock-default {
+    opacity: 0.7;   
+}
+
+.samples_user_lock-default {
+    color: red;   
+}
+
+.samples_user_hide-default {
+    color: #cff9f2;  
+}
+
+.samples_user_card_avatar-default {
+    margin: 0 0 15px 0;
+}
+
+.samples_user_card_avatar-default img {
+    cursor: pointer;
+    min-width: 230px;
+    max-width: 230px;
+    min-height: 230px;
+    max-height: 230px;
+}
+
+.samples_user_card_info-default {
+    text-align: left;
+}
+
+.samples_user_card_name-default {
+    font-size: 1.3rem;
+    margin: 0 0 10px 0;
+}
+
+
+.samples_user_card_login-default {
+    font-size: 1.1rem;
+}
+
+.samples_user_card_label-default {
+    font-size: 1rem;
+}

@@ -1,0 +1,55 @@
+#samples_user_card_id-horizontal {
+    height: 230px;
+    padding: 15px; 
+    display: block;   
+    border-radius: 5px;
+    background: #cff9f2;
+    border: 1px solid #b0e0e0;
+    box-shadow: rgba(0, 0, 0, 0.4) 5px 6px 10px 0px;    
+}
+
+#samples_user_card_id-horizontal.samples_user_lock-horizontal {
+    opacity: 0.7;   
+}
+
+.samples_user_lock-horizontal {
+    color: red;   
+}
+
+.samples_user_hide-horizontal {
+    color: #cff9f2;  
+}
+
+.samples_user_card_avatar-horizontal {
+    margin: 0 0 15px 0;
+    display: inline-block;
+}
+
+.samples_user_card_avatar-horizontal img {
+    cursor: pointer;
+    min-width: 230px;
+    max-width: 230px;
+    min-height: 230px;
+    max-height: 230px;
+}
+
+.samples_user_card_info-horizontal {
+    text-align: left;    
+    vertical-align: top;
+    display: inline-block;
+    padding: 0 50px 0 20px;
+}
+
+.samples_user_card_name-horizontal {
+    font-size: 1.3rem;
+    margin: 0 0 10px 0;
+}
+
+
+.samples_user_card_login-horizontal {
+    font-size: 1.1rem;
+}
+
+.samples_user_card_label-horizontal {
+    font-size: 1rem;
+}

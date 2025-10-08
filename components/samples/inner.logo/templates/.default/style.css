@@ -1,0 +1,55 @@
+/* --- inner logo styles --- */
+#samples_inner_logo {
+    top: 0;
+    left: 0;
+    height: 4em;   
+    min-width: 100%;
+    color: #fafaee;
+    position: relative;
+    background-size: contain;
+    background-position: top left;
+}
+
+#samples_inner_logo.samples_inner_logo_nobackground {
+    background-color: #0f0f50;
+}
+
+#samples_inner_logo_img {
+    top: .4em;
+    left: 20px;
+    height: 3.2em;    
+    user-select: none;
+    position: relative;
+}
+
+#samples_inner_logo a {
+    display: inline-block;
+}
+
+/* --- including inner-header styles --- */
+#samples_inner_logo_menu {
+    pointer-events: none;                
+}
+
+#samples_inner_logo_menu>* {
+    pointer-events: fill;                
+}
+
+#samples_inner_header.inner_logo_header {
+    float: right;
+    margin-top: -2.1em; 
+    margin-right: 16px;               
+}
+
+#samples_inner_button_menu.lock_header_button_menu.inner_logo_button {
+    color: #557;                 
+}
+
+#samples_inner_button_menu.work_header_button_menu.inner_logo_button {
+    color: #ccc;                 
+}
+
+#samples_inner_button_menu.work_header_button_menu.inner_logo_button:hover {
+    color: #eee; 
+    box-shadow: inset 1px 1px 1px #ccc;               
+}

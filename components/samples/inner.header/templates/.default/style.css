@@ -1,0 +1,104 @@
+/* --- inner header styles --- */
+#samples_inner_header {
+    margin-top: 7px;                  
+    max-height: 35px; 
+    font-size: 1.16em;   
+    display: flow;
+    overflow: hidden; 
+    position: relative; 
+    box-sizing: border-box;  
+}
+
+#samples_inner_button_menu {
+    user-select: none;         
+    border-radius: 4px;
+    display: inline-block;
+    padding: 2px 5px 3px 5px;
+    border: .1px solid transparent;       
+}
+
+#samples_inner_button_menu.right_inner_button_menu {
+    float: right;
+    margin-left: 10px;
+}
+
+#samples_inner_button_menu.left_inner_button_menu {
+    float: left;
+    margin-right: 10px;
+}
+
+#samples_inner_button_menu.lock_header_button_menu {
+    color: #ccc;
+}
+
+#samples_inner_button_menu.work_header_button_menu {
+    color: #557;
+}
+
+#samples_inner_button_menu.work_header_button_menu:hover {
+    color: #000;
+    cursor: pointer; 
+    border: .1px solid #aaa;
+    transform: translateY(1px);
+    box-shadow: inset 1px 1px 1px #777;
+}
+
+#samples_inner_header_text {
+    margin-top: 3px;   
+    display: inline-block;
+}
+
+#samples_inner_header_text.left_inner_header_text {
+    float: left;
+}
+
+#samples_inner_header_text.right_inner_header_text {
+    float: right;
+}
+
+#samples_header_page hr { 
+    margin-left: 5px;
+    margin-right: 5px;
+} 
+
+
+/* --- form menu styles --- */
+#samples_inner_menu_dropdown { 
+    padding: 0 10px;    
+    margin-top: -20px;   
+    border-radius: 5px; 
+    position: absolute; 
+    color: #0f0f1d;  
+    background-color: #f8f8f8;
+    border: .1px solid #bbbbbb;
+    box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 20px -1px;
+}
+
+#samples_inner_menu_dropdown.left_inner_menu_dropdown { 
+    left: 16px;  
+    margin-left: 5px; 
+}
+
+#samples_inner_menu_dropdown.right_inner_menu_dropdown { 
+    right: 16px;  
+    margin-right: 5px; 
+}
+
+#samples_inner_menu_dropdown li {
+    margin: 2px -8px;
+    user-select: none;
+    list-style-type: none;
+    padding: 2px 15px 4px 1px;    
+}
+
+#samples_inner_menu_dropdown li::before {
+    font-size: large;
+    content: '\1F5CF';
+    padding-left: 5px;
+    padding-right: 5px
+}
+
+#samples_inner_menu_dropdown li:hover {
+    background-color: #E9E4E0;
+    cursor: pointer;
+}
