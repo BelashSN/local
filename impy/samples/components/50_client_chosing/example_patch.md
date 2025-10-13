@@ -1,0 +1,1 @@
+/local/impy/samples/components/50_client_chosing/index.php

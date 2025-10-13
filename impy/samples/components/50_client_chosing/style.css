@@ -1,0 +1,14 @@
+#contact_select_panel {   
+    height: 32px;
+    background: #eee;
+}
+
+#contact_select_button {
+    margin-top: 6px; 
+    margin-left: 6px;
+}
+
+.contact_select_links {
+    display: block;
+    margin-top: 20px;
+}
