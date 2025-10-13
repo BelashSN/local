@@ -4,8 +4,8 @@
 	$APPLICATION->SetTitle("Стандартный вызов выбора клиента");
     //------------------
 	use Bitrix\Main\Page\Asset;
-	Asset::getInstance()->addJs($APPLICATION->sDirPath . "50_client_chosing/script.js"); 
-    Asset::getInstance()->addCss($APPLICATION->sDirPath . "50_client_chosing/style.css");
+	Asset::getInstance()->addJs($APPLICATION->sDirPath . "client_chosing/script.js"); 
+    Asset::getInstance()->addCss($APPLICATION->sDirPath . "client_chosing/style.css");
     //------------------
 	CJSCore::Init(array("window", "ajax", "jquery3"));
 	\Bitrix\Main\UI\Extension::load("ui.entity-selector");
@@ -27,7 +27,7 @@
 			"RECURSIVE_FILES_MENU" => "Y",
 			"COMPONENT_TEMPLATE" => ".default",
 			"HEADER_TEXT" => "Пример стандартного вызова выбора клиента",
-            "FILES_PATCHES" => "/local/impy/samples/components/50_client_chosing/",					
+            "FILES_PATCHES" => "/local/impy/samples/components/client_chosing/",					
 		],
 		false,
 	);
