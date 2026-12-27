@@ -38,7 +38,18 @@
         <?php endif ?> 
             >☰
         </strong> 
-    <?php endif ?>    
+    <?php endif ?>  
+    <!-- ------------------------ Вывод меню файлов -->
+     <?php if($arParams["SHOW_PARAMS_MENU"] == "Y"): ?>
+        <strong id="params_inner_button_menu" 
+        <?php if($arParams["HORIZONTAL_POSITION"] == 0): ?>
+            class="left_inner_button_menu"
+        <?php else: ?>
+            class="right_inner_button_menu"
+        <?php endif ?> 
+            >⚙
+        </strong> 
+    <?php endif ?>   
     
     <!-- ------------------------ Вывод текста заголовка -->
     <?php if($arParams["SHOW_HEADER_TEXT"] == "Y" && isset($arParams["HEADER_TEXT"])): ?>
@@ -50,14 +61,45 @@
         <?php endif ?> 
             ><?=$arParams["HEADER_TEXT"]?>
         </h4> 
-    <?php endif ?>   
-    
+    <?php endif ?>       
 </div>
 
 <!-- --------------------- ================= - Блок вывода подчеркивания заголовка -->
 <?php if($arParams["HEADER_UNDERLINE"] == "Y"): ?>
     <hr> 
 <?php endif ?>
+
+<!-- --------------------- ================= - Блок вывода формы меню параметров" -->
+<div id="params_inner_menu_dropdown" style="display: none;"
+    <?php if($arParams["HORIZONTAL_POSITION"] == 0): ?>
+        class="left_inner_menu_dropdown"
+    <?php else: ?>
+        class="right_inner_menu_dropdown"
+    <?php endif ?> 
+    >
+    <?php if ($arParams["SHOW_PARAMS_MENU"] == "Y") {
+        $menuList = "";
+        // --------------
+        if (count($arResult["MENU_PARAMS"]) > 0) {
+            foreach($arResult["MENU_PARAMS"] as $param) {
+                $iconStyle = !empty($param['img'])  ? ' style="--icon: \'' . htmlspecialchars($param['img']) . '\';"' : '';
+                $menuList .= '<li id="' . htmlspecialchars($param['name']) . '" onclick="' . htmlspecialchars($param['onClick']) . '"' . $iconStyle . '>'
+                . htmlspecialchars($param['name']) . '</li> '; 
+            }
+        }
+        // --------------
+        if ($arParams["SHOW_FILES_MENU"] == "Y" && $arResult["isFileDatas"]) {
+            $menuList .= !$menuList ? "" : "<hr/>";
+            $menuList .= "<li id=VisibleFl onclick='openHeaderMenu(this)'> Показать меню файлов</li> ";
+        }
+        // --------------
+        if (!$menuList):  ?>
+            <script> BX.ready(() => { BX.hide(BX("params_inner_button_menu")); }) </script>
+        <?php endif;
+        // --------------
+        echo $menuList;
+    } ?>
+</div>
 
 <!-- --------------------- ================= - Блок вывода формы меню файлов -->
 <div id="samples_inner_menu_dropdown" style="display: none;"
@@ -75,4 +117,4 @@
         echo $menuList;
     } ?>
 </div>
- 
+

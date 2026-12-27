@@ -1,17 +1,17 @@
 <!-- --------------------- ================= - Подключение bitrix-header -->
 <?php
     require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php"); 
-    $APPLICATION->SetTitle("Последние новости");
+    $APPLICATION->SetTitle("IdeaLinks идеи");
     //------------------
 	use Bitrix\Main\Page\Asset;	
 	Asset::getInstance()->addCss($APPLICATION->sDirPath . "style.css");
-    Asset::getInstance()->addCss($APPLICATION->sDirPath . "news/style.css");
+    Asset::getInstance()->addCss($APPLICATION->sDirPath . "ideas/style.css");
 ?>
 
 <!-- --------------------- ================= - Тело страницы -->
-<div id="desktop_news_body">
+<div id="desktop_ideas_body">
     <!-- --------------------- - Вывод копмонента - Логотип страницы -->
-    <div id="desktop_news_header">
+    <div id="desktop_ideas_header">
         <?php
             $APPLICATION->IncludeComponent(
                 "samples:inner.logo",
@@ -23,7 +23,7 @@
                     "SHOW_HEADER_TEXT" => "Y",
                     "COMPONENT_TEMPLATE" => ".default",
                     "ALT_IMAGE" => "Императорский дом",
-                    "HEADER_TEXT" => "Последние новости",
+                    "HEADER_TEXT" => "IdeaLinks идеи",
                     "FILES_PATCHES" => $APPLICATION->sDirPath,
                     "LOGO_IMAGE" => "/local/img/impyheadercron.png",
                     "BACKGROUND_IMAGE" => "/local/img/impyheaderback.webp",
@@ -33,7 +33,7 @@
     </div>
 
     <!-- --------------------- - Вывод копмонента - Новости по API -->
-    <div class="desktop_news_content">
+    <div class="desktop_ideas_content">
         <br />  <br /> <br />
         <hr>
         <br />  <br /> <br />
@@ -43,8 +43,8 @@
         <br />  <br /> <br />
         <hr>
         <br />
-        <h3 class="desktop_news_content_header">
-            Тут обязательно будет список новостей....</h3>
+        <h2 class="desktop_ideas_content_header">
+            Тут обязательно будет список идей...</h2>
         <br />
     </div>
 </div>

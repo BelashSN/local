@@ -32,6 +32,12 @@
                 "TYPE" => "CHECKBOX",
                 "DEFAULT" => "Y",                
             ],
+            "SHOW_PARAMS_MENU" => [
+                "PARENT" => "BASE",
+                "NAME" => "Показывать меню параметров",
+                "TYPE" => "CHECKBOX",
+                "DEFAULT" => "Y",                
+            ],
             "FILES_PATCHES" => [
                 "PARENT" => "BASE",                
                 "TYPE" => "STRING",

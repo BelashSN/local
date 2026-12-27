@@ -50,5 +50,6 @@
             $this->arResult["FILES_PATCHES"] = $this->arParams["FILES_PATCHES"];
             if(empty(trim($this->arResult["FILES_PATCHES"]))) $this->arResult["FILES_PATCHES"] = $this->__path;
         }
+
     }
 ?>

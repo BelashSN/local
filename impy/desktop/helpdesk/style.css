@@ -1,0 +1,249 @@
+/* ---------------------------------------- body ---*/
+#desktop_helpdesk_body {
+  gap: 3px;
+  inset: 0;
+  margin: 12px;
+  display: grid;
+  position: absolute;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+}
+/* ------ */
+#desktop_helpdesk_header {
+  margin-top: -3px;
+  grid-area: 1 / 1 / 2/ 2;
+}
+
+/* ---------------------------------------- helpdesk content panel ---*/
+.desktop_helpdesk_content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 6px;
+  grid-area: 2 / 1 / 3/ 2;
+  border: 2px solid #bbb;
+  box-shadow: 4px 4px 10px 4px rgba(46, 51, 54, 0.31);
+  background: linear-gradient(-45deg, #d9faff, #d9fbfc, #ecfff2, #ddf6fa);
+  animation: gradient 9s ease infinite;
+  background-size: 600% 600%;
+}
+/* ------ */
+@keyframes gradient {
+  0% {
+    background-position: 40% 0%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 50% 30%;
+  }
+}
+
+/* ---!!!!!--- */
+.desktop_helpdesk_content_header {
+  margin-top: 7px;
+  text-align: center;
+}
+
+/* ---!!!!!--- */
+.desktop_helpdesk_stages p {
+  font-size: 1rem;
+}
+/* ------ */
+.desktop_helpdesk_st_link_container {
+  text-align: center;
+  margin: 10px 0;
+}
+/* ------ */
+.desktop_helpdesk_stages_link {
+  position: relative;
+  font-size: 1.15rem;
+}
+/* ------ */
+.ui-slider-title {
+  padding: 16px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+/* ------ */
+.ui-slider-content-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: #e9e8e8;
+}
+
+/* ---------- тулбар над гридом ---------- */
+.desktop_helpdesk_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex-direction: row;
+  margin: 4px 5px 0 4px;
+}
+/* ------ */
+.desktop_helpdesk_toolbar select:focus,
+.desktop_helpdesk_toolbar input:focus {
+  outline: 1px solid #0344f7;
+  outline-offset: 0;
+  border-radius: 2px;
+  border: none;
+}
+/* ------ */
+.desktop_helpdesk_toolbar_filters {
+  gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex-direction: row;
+}
+/* ------ */
+.desktop_helpdesk_flt_filters select {
+  border: none;
+  min-width: 110px;
+  border-radius: 2px;
+  width: fit-content;
+  outline: 1px solid #9c9c9c8a;
+}
+/* ------ */
+.desktop_helpdesk_flt_search {
+  margin-left: auto;
+}
+/* ------ */
+.desktop_helpdesk_flt_search input {
+  width: 280px;
+  border: none;
+  min-width: 280px;
+  border-radius: 2px;
+  border-radius: 2px;
+  outline: 1px solid #9c9c9c8a;
+}
+/* ------ */
+.desktop_helpdesk_btn {
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #384f80;
+  transition: background 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+/* ------ */
+.desktop_helpdesk_btn[data-checked="true"] {
+  box-shadow:
+    inset 0 2px 5px rgba(10, 12, 20, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  background-color: color-mix(in srgb, #384f80, #014b01 30%);
+}
+/* ------ */
+.desktop_helpdesk_btn:hover {
+  background: rgba(28, 46, 80, 0.88);
+}
+
+/* ---------- Грид с прозрачным телом ---------- */
+.desktop_helpdesk_table {
+  margin: 4px;
+  border-radius: 6px;
+  border: 2px solid #bbbbbb59;
+}
+
+/* ---------- Грид с прозрачным телом ---------- */
+#IDEALINKS_HELPDESK_LIST tbody {
+  background-color: transparent !important;
+}
+
+/* ---------- Строки грида с прозрачным телом ---------- */
+#IDEALINKS_HELPDESK_LIST,
+#IDEALINKS_HELPDESK_LIST .main-grid,
+#IDEALINKS_HELPDESK_LIST .main-grid-container,
+#IDEALINKS_HELPDESK_LIST .main-grid-wrapper,
+#IDEALINKS_HELPDESK_LIST .main-grid-table,
+#IDEALINKS_HELPDESK_LIST .main-grid-data,
+#IDEALINKS_HELPDESK_LIST .main-grid-row,
+#IDEALINKS_HELPDESK_LIST .main-grid-cell,
+#IDEALINKS_HELPDESK_LIST .main-grid-cell-inner,
+#IDEALINKS_HELPDESK_LIST .main-grid-cell-content,
+#IDEALINKS_HELPDESK_LIST .main-grid-fixed-column,
+#IDEALINKS_HELPDESK_LIST .main-grid-ear-left,
+#IDEALINKS_HELPDESK_LIST .main-grid-ear-right {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Едва серый фон для шапки (названия колонок) и подвала (пагинация) */
+#IDEALINKS_HELPDESK_LIST .main-grid-header,
+#IDEALINKS_HELPDESK_LIST .main-grid-row-head,
+#IDEALINKS_HELPDESK_LIST .main-grid-cell-head,
+#IDEALINKS_HELPDESK_LIST .main-grid-panel-wrap,
+#IDEALINKS_HELPDESK_LIST .main-grid-panel-table,
+#IDEALINKS_HELPDESK_LIST .main-grid-panel-cell {
+  background-color: rgba(240, 242, 245, 0.45) !important;
+}
+
+/* Подсветка строки тела при наведении */
+#IDEALINKS_HELPDESK_LIST .main-grid-row-body:hover .main-grid-cell,
+#IDEALINKS_HELPDESK_LIST
+  .main-grid-row-body.main-grid-row-checked
+  .main-grid-cell {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  cursor: pointer;
+}
+
+/* Подчеркивание ссылки в ячейке при наведении */
+.desktop_helpdesk_table tbody td:nth-child(n + 3):hover {
+  text-decoration: underline;
+}
+
+.main-grid-panel-table tbody tr td.main-grid-panel-cell:hover {
+  text-decoration: none;
+}
+
+/* Корректировка верстки ячеек строк */
+.desktop_helpdesk_table tbody td:nth-child(n + 3) {
+  padding: 0;
+  height: fit-content;
+}
+/* ------ */
+.desktop_helpdesk_table tbody td:nth-child(n + 3) .main-grid-cell-inner {
+  padding: 0;
+  display: flex;
+  height: fit-content;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+/* ------ */
+.desktop_helpdesk_table tbody td:nth-child(n + 3) .main-grid-cell-content {
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  pointer-events: none;
+}
+/* ------ */
+.main-grid-cell-checkbox:first-child .main-grid-cell-content,
+.main-grid-cell-checkbox:first-child .main-grid-cell-head-container {
+  top: 0;
+}
+/* ------ */
+.main-grid-panel-select-pagesize {
+  max-height: 26px;
+}
+/* ------ */
+.main-grid-panel-select-pagesize {
+  margin-right: 14px;
+}
+/* ------ */
+.main-dropdown-inner {
+  top: -6px;
+  height: 30px;
+  position: relative;
+  display: inline-flex !important;
+}

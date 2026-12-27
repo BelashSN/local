@@ -1,16 +1,28 @@
 // ------------------ ================ - Глобальные переменные модуля
 var arParams = [];
-var arResult = [];    
+var arResult = [];
+var menuAviabled;
 var menuEnabled = false;
 
 // ------------------ ================ - При полной загрузке страницы
 BX.ready(() => {   
     // ----------------------------- - По-умолчанию меню файлов недосупно      
     BX.addClass(BX("samples_inner_button_menu"), "lock_header_button_menu");
+    BX.addClass(BX("params_inner_button_menu"), "work_header_button_menu");
     
     // ----------------------------- - Получим параметры и результат копмонента
     arParams = BX.message("arParams");
     arResult = BX.message("arResult");
+
+    // ----------------------------- - Загрузим доступность меню файлов
+    const isMenuAviabled = (arParams["SHOW_PARAMS_MENU"] == "Y") && (arParams["ACTIVE_FILES_MENU"] == "Y") && arResult["isFileDatas"];
+    // --------------
+    const tmpMenuAviabled = !isMenuAviabled 
+    ? arParams["ACTIVE_FILES_MENU"] == "Y" 
+    : sessionStorage.getItem("menuBx24FilesAviabled") || undefined;
+    // --------------
+    if (tmpMenuAviabled !== undefined) menuAviabled = JSON.parse(tmpMenuAviabled);
+    if (tmpMenuAviabled !== undefined) setAviableMenu();
 
     // ----------------------------- - Если данные получим, разрешим меню файлов
     menuEnabled = arResult["isFileDatas"] && (arParams["ACTIVE_FILES_MENU"] == "Y");
@@ -60,6 +72,38 @@ BX.ready(() => {
             }
         );
     });
+
+    
+    // ------------------ ================ // - Установка режима меню доступности меню файлов
+    function setAviableMenu() {
+        /* -------------------- - */ 
+        if(menuAviabled) { 
+            if (BX("samples_inner_button_menu")) BX.show(BX("samples_inner_button_menu"));
+            if (BX("VisibleFl")) BX("VisibleFl").innerText = "Скрыть меню файлов";
+        } else {
+            if (BX("samples_inner_button_menu")) BX.hide(BX("samples_inner_button_menu"));
+            if (BX("VisibleFl")) BX("VisibleFl").innerText = "Показать меню файлов";
+        }
+    };
+
+     // ------------------ ================ // - Событие - нажатие меню доступности меню файлов
+    BX.Event.bind(BX("VisibleFl"), "click", (e) => {
+        /* -------------------- - */ 
+        menuAviabled = !menuAviabled;
+        /* -------------------- - */ 
+        setAviableMenu();
+        if (!isMenuAviabled) return;
+        sessionStorage.setItem("menuBx24FilesAviabled", menuAviabled);
+    });
+
+    // ------------------ ================ // - Событие - нажатие кнопки меню, откроем форму меню
+    BX.Event.bind(BX("params_inner_button_menu"), "click", (e) => {
+        /* -------------------- - */ 
+        if(BX.isNodeHidden(BX("params_inner_menu_dropdown")))
+            BX.show(BX("params_inner_menu_dropdown"));
+        /* -------------------- - */
+        else BX.hide(BX("params_inner_menu_dropdown"));
+    });
     
     // ------------------ ================ // - Событие - нажатие кнопки меню, откроем форму меню
     BX.Event.bind(BX("samples_inner_button_menu"), "click", (e) => {
@@ -76,6 +120,8 @@ BX.ready(() => {
     BX.bind(window, "click", (e) => {
         if(e.target.id !== "samples_inner_button_menu") 
             BX.hide(BX("samples_inner_menu_dropdown"));	
+        if(e.target.id !== "params_inner_button_menu") 
+            BX.hide(BX("params_inner_menu_dropdown"));
     });
     
 });

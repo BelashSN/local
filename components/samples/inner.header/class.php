@@ -47,7 +47,32 @@
             $curResult = require_once "ajax.php";
             $this->arResult["isFileDatas"] = is_array($curResult["fileDatas"]) && is_array($curResult["fileNames"]);
             $this->arResult["fileDatas"] = $curResult["fileDatas"];
-            $this->arResult["fileNames"] = $curResult["fileNames"];                      
+            $this->arResult["fileNames"] = $curResult["fileNames"]; 
+            
+            /* --------------------- - Добавим  параметры меню настроек */
+            $this->addMenuParamsToResult();                     
+        }
+
+                
+        /** Добавляем меню парраметров в результат
+         * @return void
+         ** ----------------------------- */
+        private function addMenuParamsToResult(): void { 
+            /* --------------------- - Определим параметры меню настроек */
+            $arMenuParams = [
+                [
+                    "img" => "📱",     
+                    "name" => "Настройки статусов",                    
+                    "onClick" => 'openStagesSlider();', 
+                ],
+                [
+                    "img" => "📋",    
+                    "name" => "Настройки полей",                     
+                    "onClick" => 'BX.SidePanel.Instance.open("/configs/userfield_list.php?moduleId=crm&entityId=CRM_4");', 
+                ],
+            ];
+
+            $this->arResult["MENU_PARAMS"] = $arMenuParams;           
         }
     }
 ?>

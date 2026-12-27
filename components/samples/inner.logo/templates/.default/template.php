@@ -11,10 +11,8 @@
 ?>
 
 <!-- --------------------- ================= - Определим в JS наличие меню файлов -->
-<script>
-    var showFilesMenu = '<?=$arParams["SHOW_FILES_MENU"]?>';
-    showFilesMenu = (showFilesMenu == "Y");
-</script>
+ <?php $showMenu = $arParams["SHOW_FILES_MENU"] == "Y" || $arParams["SHOW_PARAMS_MENU"] == "Y" || $arParams["SHOW_HEADER_TEXT"] == "Y"  ?>
+<script> showFilesMenu = '<?=$showMenu?>'; </script>
 
 <!-- --------------------- ================= - Блок вывода внутреннего логотипа -->
 <div id="samples_inner_logo" style="background-image: url('<?=$arResult["BACKGROUND_IMAGE"]?>');"
@@ -33,7 +31,7 @@
 
     <!-- ----------------------- - Вывод меню фалов внутреннего логотипа -->
     <div id="samples_inner_logo_menu" class="samples_il_menu" style="display: none;">
-        <?php  if($arParams["SHOW_FILES_MENU"] == "Y")
+        <?php  if($showMenu)
             $APPLICATION->IncludeComponent(
                 "samples:inner.header", 
                 ".default", 
@@ -46,6 +44,7 @@
                     "HEADER_TEXT" => $arParams["HEADER_TEXT"],			                    
                     "FILES_PATCHES" => $arResult["FILES_PATCHES"],
                     "SHOW_FILES_MENU" => $arParams["SHOW_FILES_MENU"],
+                    "SHOW_PARAMS_MENU" => $arParams["SHOW_PARAMS_MENU"],
                     "ACTIVE_FILES_MENU" => $arParams["SHOW_FILES_MENU"],                    
                     "SHOW_HEADER_TEXT" => $arParams["SHOW_HEADER_TEXT"],		
                 ],

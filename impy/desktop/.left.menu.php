@@ -4,8 +4,15 @@
 	/* --------------------- ================= - Статические пункты меню */
 	$aMenuLinks = Array(
 		Array(
-			"Новости", 
-			"./news/", 
+			"Helpdesk", 
+			"./helpdesk/", 
+			Array(), 
+			Array(), 
+			"" 
+		),
+		Array(
+			"Идеи", 
+			"./ideas/", 
 			Array(), 
 			Array(), 
 			"" 

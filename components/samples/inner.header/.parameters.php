@@ -41,6 +41,20 @@
             ],                                               
 
             //----------------------
+            "SHOW_PARAMS_MENU" => [
+                "PARENT" => "MENU_GROUP",
+                "NAME" => "Показывать меню настроек",
+                "TYPE" => "CHECKBOX",
+                "DEFAULT" => "Y",                
+            ],
+            "ADDRESS_PARAMS_MENU" => [
+                "PARENT" => "MENU_GROUP",
+                "NAME" => "Настройки меню настроек",
+                "TYPE" => "STRING",
+                "DEFAULT" => ".params.menu.php",                
+            ],
+
+            //----------------------
             "SHOW_FILES_MENU" => [
                 "PARENT" => "MENU_GROUP",
                 "NAME" => "Показывать меню файлов",
