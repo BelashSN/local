@@ -86,6 +86,7 @@
         <!-- --------------------- - Копмонент Хелпдеск - компонент -->
         <div class="desktop_helpdesk_table">
             <?php
+                //var_dump(array_keys($iHelpDataClass::getEntity()->getFields()));
                 $gridOptions = new Options($gridId);               
                 //------------------
                 $navParams = new PageNavigation('grid_nav');

@@ -4,7 +4,6 @@
     // ------------------
     $iHelpFactory = \Bitrix\Crm\Service\Container::getInstance()->getFactory(1038);
     $iHelpDataClass = $iHelpFactory->getDataClass();
-
     // ------------- Количество на странице
     $pageSizes = [
         ['NAME' => '10', 'VALUE' => 10],
@@ -21,15 +20,16 @@
     foreach ($iHelpFactory->getStages(8) as $stage) {
         $ind++;
         $iHelpStages[$stage->getStatusId()] = $stage->getName();
-        $iHelpStColors[$stage->getStatusId()] = $stage->getColor() ? $stage->getColor() : '#000000';
+        $iHelpStColors[$stage->getStatusId()] = $stage->getColor() ? $stage->getColor() : '#000000'; 
         $iHelpStNodes .= '<p style="color:' . $iHelpStColors[$stage->getStatusId()] . '; font-size: 1rem;">'
             . $ind . '. ' . $stage->getStatusId() . ' - ' . $stage->getName() . '</p>';
     }
 
     // ------------- Получаем список заявок
     $iHelpRes = $iHelpDataClass::getList([
-        'select' => ['ID', 'TITLE', 'STAGE_ID', 'CREATED_TIME', 'CREATED_BY', 'UPDATED_TIME', 'UPDATED_BY', //, 'DESCRIPTION'
-        'UF_CRM_4_RELEASE', 'UF_CRM_4_FINGERPRINT', 'UF_CRM_4_STACK', 'UF_CRM_4_MAP_FILE', 'UF_CRM_4_ENV', 'UF_CRM_4_DUP_COUNT'],
+        'select' => ['ID', 'TITLE', 'STAGE_ID', 'CREATED_TIME', 'CREATED_BY', 'UPDATED_TIME', 'UPDATED_BY',
+        'UF_CRM_4_RELEASE', 'UF_CRM_4_FINGERPRINT', 'UF_CRM_4_ENV', 'UF_CRM_4_DUP_COUNT', 'UF_CRM_4_MAP_FILE', 
+        'UF_CRM_4_STACK', 'UF_CRM_4_DECODED_STACK', 'UF_CRM_4_SITE_USER'],
         'order'  => ['ID' => 'ASC'],
     ]);
     $iHelpList = $iHelpRes->fetchAll();   // вычитали курсор один раз и зафиксировали
@@ -138,3 +138,5 @@
         // ['id' => 'UPDATED_ID',  'name' => 'ID обновления',      'default' => false, 'prevent_default' => false],        
         // ['id' => 'STAGE_CL',    'name' => 'Цвет',               'default' => false, 'prevent_default' => false],
     ];
+
+    
