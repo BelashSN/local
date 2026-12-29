@@ -28,8 +28,8 @@
     // ------------- Получаем список заявок
     $iHelpRes = $iHelpDataClass::getList([
         'select' => ['ID', 'TITLE', 'STAGE_ID', 'CREATED_TIME', 'CREATED_BY', 'UPDATED_TIME', 'UPDATED_BY',
-        'UF_CRM_4_RELEASE', 'UF_CRM_4_FINGERPRINT', 'UF_CRM_4_ENV', 'UF_CRM_4_DUP_COUNT', 'UF_CRM_4_MAP_FILE', 
-        'UF_CRM_4_STACK', 'UF_CRM_4_DECODED_STACK', 'UF_CRM_4_SITE_USER'],
+        'UF_CRM_4_RELEASE', 'UF_CRM_4_FINGERPRINT', 'UF_CRM_4_ENV', 'UF_CRM_4_SOURCE', 'UF_CRM_4_DUP_COUNT', 
+        'UF_CRM_4_MAP_FILE','UF_CRM_4_STACK', 'UF_CRM_4_DECODED_STACK', 'UF_CRM_4_SITE_USER'],
         'order'  => ['ID' => 'ASC'],
     ]);
     $iHelpList = $iHelpRes->fetchAll();   // вычитали курсор один раз и зафиксировали
@@ -62,6 +62,7 @@
     $iHelpRows = [];
     $iHelpStFilters = [];
     $iHelpEnvFilters = [];
+    $iHelpSrcFilters = [];
     // ------------- 
     foreach ($iHelpList as $row) {
         $iHelpRows[] = [
@@ -70,9 +71,11 @@
                 'ID'          => $row['ID'],
                 'TITLE'       => $row['TITLE'],
                 'RELEASE'     => $row['UF_CRM_4_RELEASE'] ?: '0.0',
-                'FP'          => $row['UF_CRM_4_FINGERPRINT'] ?: 'Free',
-                'ENV'         => $row['UF_CRM_4_ENV'] ?: 'All', 
-                'STACK'       => $row['UF_CRM_4_STACK'] ? 'Y' : 'N',                           
+                'FINGERPRINT' => $row['UF_CRM_4_FINGERPRINT'] ?: 'None',
+                'ENV'         => $row['UF_CRM_4_ENV'] ?: 'None',
+                'SOURCE'      => $row['UF_CRM_4_SOURCE'] ?: 'None', 
+                'STACK'       => $row['UF_CRM_4_STACK'] ? 'Y' : 'N',  
+                'DUP_COUNT'   => $row['UF_CRM_4_DUP_COUNT'] ?: 1,                         
                 'STAGE_ID'    => $row['STAGE_ID'] ?: NULL,                
                 'STAGE'       => $iHelpStages[$row['STAGE_ID']] ?: NULL,
                 'STAGE_CL'    => $iHelpStColors[$row['STAGE_ID']] ?: '#000000',                             
@@ -86,18 +89,19 @@
                 'UPDATED_TM'  => $row['UPDATED_TIME'] ? $row['UPDATED_TIME']->format('Y-m-d_H-i-s') : NULL,
                 'CREATED_AT'  => $row['CREATED_TIME'] ? $row['CREATED_TIME']->format('d.m.Y H:i') : NULL,
                 'UPDATED_AT'  => $row['UPDATED_TIME'] ? $row['UPDATED_TIME']->format('d.m.Y H:i') : NULL,
-                'FILES_MAP'   => is_array($row['UF_CRM_4_MAP_FILE'])  ? count(array_filter($row['UF_CRM_4_MAP_FILE'])) : 0,
-                'DUP_CNT'     => $row['UF_CRM_4_DUP_COUNT'] ?: 0,  
+                'MAP_FILES'   => is_array($row['UF_CRM_4_MAP_FILE'])  ? count(array_filter($row['UF_CRM_4_MAP_FILE'])) : 0,                  
             ],
             'actions' => [],   // пока пусто, потом сюда лягут «открыть карточку» и т.п.
         ];
         // ------------- 
-        $iHelpEnvFilters[] = $row['UF_CRM_4_ENV'] ?: 'All';
+        $iHelpEnvFilters[] = $row['UF_CRM_4_ENV'] ?: 'None';
+        $iHelpSrcFilters[] = $row['UF_CRM_4_SOURCE'] ?: 'None';
         $iHelpStFilters[$row['STAGE_ID']] = $iHelpStages[$row['STAGE_ID']] ?? NULL;
     }
     // ------------- Получим список фильтров
-    $iHelpEnvFilters = array_values(array_unique(array_filter($iHelpEnvFilters, fn($v) => $v !== NULL)));
-
+    $iHelpStFilters = array_values(array_unique(array_filter($iHelpStFilters, fn($v) => $v !== NULL)));
+    $iHelpSrcFilters = array_values(array_unique(array_filter($iHelpSrcFilters, fn($v) => $v !== NULL)));
+    $iHelpEnvFilters = array_values(array_unique(array_filter($iHelpEnvFilters, fn($v) => $v !== NULL)));  
 
     // ------------- Установка цвета строки по статусу
     foreach ($iHelpRows as &$row) {
@@ -119,18 +123,19 @@
         ['id' => 'ID',          'name' => 'ID',                 'default' => true,  'prevent_default' => false,  'sort' => 'ID'],
         ['id' => 'TITLE',       'name' => 'Сообщение',          'default' => true,  'prevent_default' => false,  'sort' => 'TITLE'],
         ['id' => 'STAGE',       'name' => 'Статус',             'default' => true,  'prevent_default' => false],
-        ['id' => 'ENV',         'name' => 'Окружение',          'default' => true,  'prevent_default' => false],        
-        ['id' => 'FP',          'name' => 'Теги',               'default' => true,  'prevent_default' => false],
-        ['id' => 'RELEASE',     'name' => 'Релиз',              'default' => true,  'prevent_default' => true],
+        ['id' => 'ENV',         'name' => 'Окружение',          'default' => true,  'prevent_default' => false], 
+        ['id' => 'RELEASE',     'name' => 'Релиз',              'default' => true,  'prevent_default' => false],       
+        ['id' => 'SOURCE',      'name' => 'Источник',           'default' => true,  'prevent_default' => false], 
+        ['id' => 'DUP_COUNT',   'name' => 'Дубли',              'default' => true,  'prevent_default' => false],       
         ['id' => 'STACK',       'name' => 'Стек',               'default' => true,  'prevent_default' => false],
-        ['id' => 'FILES_MAP',   'name' => 'Maps',               'default' => true,  'prevent_default' => false],
+        ['id' => 'MAP_FILES',   'name' => 'Файлы',              'default' => true,  'prevent_default' => false],
+        ['id' => 'FINGERPRINT', 'name' => 'Ключ',               'default' => true,  'prevent_default' => false],
         ['id' => 'CREATED_AT',  'name' => 'Дата создания',      'default' => true,  'prevent_default' => false],
         ['id' => 'UPDATED_AT',  'name' => 'Дата обновления',    'default' => true,  'prevent_default' => false],
         ['id' => 'UPDATED_BY',  'name' => 'Обновил',            'default' => true,  'prevent_default' => false],
         ['id' => 'CREATED_BY',  'name' => 'Создал',             'default' => false, 'prevent_default' => false],        
         ['id' => 'CREATED_TM',  'name' => 'Время создания',     'default' => false, 'prevent_default' => false],
-        ['id' => 'UPDATED_TM',  'name' => 'Время обновления',   'default' => false, 'prevent_default' => false],
-        ['id' => 'DUP_CNT',     'name' => 'Кол.дублей',         'default' => false, 'prevent_default' => false],
+        ['id' => 'UPDATED_TM',  'name' => 'Время обновления',   'default' => false, 'prevent_default' => false],        
         ['id' => 'STAGE_ID',    'name' => 'ID Статуса',         'default' => false, 'prevent_default' => false],
         // ['id' => 'CREATED_LG',  'name' => 'Логин создавшего',   'default' => false, 'prevent_default' => false],
         // ['id' => 'UPDATED_LG',  'name' => 'Логин обновления',   'default' => false, 'prevent_default' => false,

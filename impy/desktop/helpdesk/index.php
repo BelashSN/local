@@ -54,17 +54,6 @@
                 class="desktop_helpdesk_btn" data-checked='false' onClick="toggleWorkFilter()">
                     ⚪ Рабочие <!-- 🟢 -->
                 </button>
-                <label class="desktop_helpdesk_flt_filters">Окружение:&nbsp;
-                    <select name="flt_env">
-                        <option value="">— все —</option>
-                        <?php foreach ($iHelpEnvFilters as $envId => $envName): ?>
-                            <option value="<?= htmlspecialchars($stageId) ?>"
-                                <?= (($_GET['flt_env'] ?? '') === $envId) ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($envName) ?>
-                            </option>
-                        <?php endforeach; ?>                        
-                    </select>
-                </label>
                 <label class="desktop_helpdesk_flt_filters">Статус:&nbsp;
                     <select name="flt_status">
                         <option value="">— все —</option>
@@ -72,6 +61,28 @@
                             <option value="<?= htmlspecialchars($stageId) ?>"
                                 <?= (($_GET['flt_status'] ?? '') === $stageId) ? 'selected' : '' ?>>
                                 <?= htmlspecialchars($stageName) ?>
+                            </option>
+                        <?php endforeach; ?>                        
+                    </select>
+                </label>                
+                <label class="desktop_helpdesk_flt_filters">Окружение:&nbsp;
+                    <select name="flt_env">
+                        <option value="">— все —</option>
+                        <?php foreach ($iHelpEnvFilters as $envId => $envName): ?>
+                            <option value="<?= htmlspecialchars($envId) ?>"
+                                <?= (($_GET['flt_env'] ?? '') === $envId) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($envName) ?>
+                            </option>
+                        <?php endforeach; ?>                        
+                    </select>
+                </label>
+                <label class="desktop_helpdesk_flt_filters">Источник:&nbsp;
+                    <select name="flt_source">
+                        <option value="">— все —</option>
+                        <?php foreach ($iHelpSrcFilters as $sourceId => $sourceName): ?>
+                            <option value="<?= htmlspecialchars($sourceId) ?>"
+                                <?= (($_GET['flt_source'] ?? '') === $sourceId) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($sourceName) ?>
                             </option>
                         <?php endforeach; ?>                        
                     </select>
